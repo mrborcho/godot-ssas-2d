@@ -141,6 +141,21 @@ SSAS-2D se usa en el juego *Pulso Neón*, del mismo autor:
 - Las fichas del tablero usan la misma matemática SDF «horneada» en texturas
   generadas al arrancar (sin coste de shader por frame).
 
+## Relación con DynRes2D
+
+SSAS-2D trabaja en el **contenido** (AA SDF, neón en píxeles reales y política
+de MSAA por perfil). Su complemento es
+[DynRes2D](https://github.com/mrborcho/dynres2d), del mismo autor, que trabaja
+en el **frame**: resolución dinámica y escalado espacial tipo FSR al mostrarlo.
+No hay dependencia de código entre ambos; las reglas para combinarlos sin
+conflictos son: un solo dueño de la escala y del MSAA, un solo pase final de
+realce (primero reconstruir, después —si hay presupuesto— un único pase
+ligero), y los tamaños `size_px` del neón calculados con la resolución
+interna si el mundo vive en un `SubViewport` escalado. Detalle completo y
+límites comunes (Compatibility/OpenGL3 sin MSAA 2D, sin reconstrucción
+temporal en ninguno de los dos) en el README de DynRes2D, sección
+«Relación con SSAS-2D».
+
 ## Estructura del repositorio
 
 ```text
