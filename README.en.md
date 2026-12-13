@@ -117,7 +117,7 @@ Enlarged detail and a full explanation on the
 
 ## In Pulso Neón
 
-SSAS-2D is used in the game *Pulso Neón*, by the same author:
+SSAS-2D is used in the game *Pulso Neón*, created by Kike Fuentes Álvarez:
 
 - The neon shader (*Laser Crisp* profile) draws the glowing board frame
   during gameplay and the halo behind the focused button in menus.

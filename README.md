@@ -131,7 +131,7 @@ Detalle ampliado y explicación completa en la
 
 ## En Pulso Neón
 
-SSAS-2D se usa en el juego *Pulso Neón*, del mismo autor:
+SSAS-2D se usa en el juego *Pulso Neón*, creado por Kike Fuentes Álvarez:
 
 - El shader neón (perfil *Laser Crisp*) dibuja el marco luminoso del tablero
   durante la partida y el halo tras el botón enfocado en los menús.
@@ -145,7 +145,7 @@ SSAS-2D se usa en el juego *Pulso Neón*, del mismo autor:
 
 SSAS-2D trabaja en el **contenido** (AA SDF, neón en píxeles reales y política
 de MSAA por perfil). Su complemento es
-[DynRes2D](https://github.com/mrborcho/dynres2d), del mismo autor, que trabaja
+[DynRes2D](https://github.com/mrborcho/dynres2d), también creado por Kike Fuentes Álvarez, que trabaja
 en el **frame**: resolución dinámica y escalado espacial tipo FSR al mostrarlo.
 No hay dependencia de código entre ambos; las reglas para combinarlos sin
 conflictos son: un solo dueño de la escala y del MSAA, un solo pase final de
