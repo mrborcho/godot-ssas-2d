@@ -12,8 +12,7 @@
 **píxeles reales** (`size_px`), independiente de la relación de aspecto,
 con perfiles de calidad listos para aplicar desde GDScript.
 
-> 📄 **Página del proyecto (GitHub Pages):** activa la publicación desde `docs/`
-> en *Settings → Pages* de tu repositorio (ver [`PUBLICAR-EN-GITHUB.md`](PUBLICAR-EN-GITHUB.md)).
+> 📄 **Página del proyecto:** <https://mrborcho.github.io/godot-ssas-2d/>
 
 Autor: **Kike Fuentes Álvarez** · Licencia: **MIT** (ver [`LICENSE`](LICENSE)) ·
 Probado en **Godot 4.7** (Compatibility/OpenGL ES 3.0) · Versión **1.0.0**
@@ -121,7 +120,6 @@ SSAS-2D se usa en el juego *Pulso Neón*, del mismo autor:
 addons/procedural_gfx/   El addon: API, shaders, demo, LICENSE y plugin.cfg
 docs/                    Página GitHub Pages (index.html + assets)
 CITATION.cff             Metadatos para citar el software desde GitHub
-PUBLICAR-EN-GITHUB.md    Guía paso a paso para publicar este repositorio
 ```
 
 ## Licencia
