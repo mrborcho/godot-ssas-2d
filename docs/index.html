@@ -51,6 +51,16 @@
     .tag.on{color:#06202e;background:var(--cyan)}
     .tag.off{color:var(--muted);border:1px solid var(--line);background:#070b22}
     @media (max-width:640px){.shots{grid-template-columns:1fr}}
+    .compare{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;aspect-ratio:16/9;cursor:ew-resize;touch-action:none;background:#05081a;margin:14px 0 6px}
+    .compare img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+    .compare-base{position:absolute;inset:0}
+    .compare-top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+    .compare-handle{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 12px rgba(0,0,0,.8);pointer-events:none}
+    .compare-handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+    .compare-label{position:absolute;top:10px;font-weight:700;font-size:.85rem;border-radius:999px;padding:4px 12px;pointer-events:none}
+    .compare-label.left{left:10px;background:#0a0e24;color:var(--muted);border:1px solid var(--line)}
+    .compare-label.right{right:10px;background:var(--cyan);color:#06202e}
+    #compareRange{width:100%;accent-color:var(--cyan);margin:4px 0 0}
     footer{color:var(--muted);text-align:center;padding:28px 0 0;font-size:.92rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
     .card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -112,6 +122,19 @@
       semilla de piezas, el mismo tablero y el mismo instante (simulación congelada para la foto).
       La única diferencia entre cada par es SSAS-2D: activado (calidad Q0) frente a desactivado
       (sin halos, sin pase SSAS y sin MSAA). Pulsa una imagen para verla a tamaño completo.</p>
+
+    <h3>Demo visual: arrastra para comparar</h3>
+    <div class="compare" id="compareBox" style="--split:50%">
+      <img class="compare-base" src="assets/screenshots/pulso-neon-gameplay-ssas-on.png" alt="Pulso Neón con SSAS-2D: marco del tablero con halo neón">
+      <div class="compare-top"><img src="assets/screenshots/pulso-neon-gameplay-ssas-off.png" alt="Pulso Neón sin SSAS-2D: marco del tablero fino sin halo"></div>
+      <span class="compare-label left">Sin SSAS-2D</span>
+      <span class="compare-label right">Con SSAS-2D</span>
+      <div class="compare-handle" aria-hidden="true"></div>
+    </div>
+    <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="Comparar captura con SSAS-2D y sin SSAS-2D">
+    <p style="color:var(--muted);font-size:.92rem">Mueve el tirador o usa la barra: a la izquierda se ve la
+      captura <strong>sin</strong> el sistema (marco fino) y a la derecha, <strong>con</strong> el sistema
+      (halo neón sobre el marco). Es la misma partida, el mismo instante.</p>
 
     <h3>Partida</h3>
     <div class="shots">
@@ -237,6 +260,32 @@ ProceduralGfxAPI.apply_profile_to_viewport(get_viewport(), ProceduralGfxAPI.Prof
       });
     });
   });
+
+  var compareBox = document.getElementById("compareBox");
+  var compareRange = document.getElementById("compareRange");
+  if (compareBox && compareRange) {
+    var setCompare = function (pct) {
+      pct = Math.max(0, Math.min(100, pct));
+      compareBox.style.setProperty("--split", pct + "%");
+      compareRange.value = pct;
+    };
+    var dragging = false;
+    var pointerPct = function (clientX) {
+      var r = compareBox.getBoundingClientRect();
+      return ((clientX - r.left) / r.width) * 100;
+    };
+    compareBox.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      compareBox.setPointerCapture(e.pointerId);
+      setCompare(pointerPct(e.clientX));
+    });
+    compareBox.addEventListener("pointermove", function (e) {
+      if (dragging) setCompare(pointerPct(e.clientX));
+    });
+    compareBox.addEventListener("pointerup", function () { dragging = false; });
+    compareBox.addEventListener("pointercancel", function () { dragging = false; });
+    compareRange.addEventListener("input", function () { setCompare(Number(compareRange.value)); });
+  }
 </script>
 </body>
 </html>

@@ -88,6 +88,10 @@ tablero y el mismo instante (simulación congelada). La única diferencia es
 SSAS-2D activado (Q0) frente a desactivado (sin halos, sin pase SSAS y sin MSAA):
 
 <p align="center">
+  <img src="docs/assets/demo-ssas-antes-despues.gif" width="640" alt="Demo animada: la misma partida de Pulso Neón alternando con y sin SSAS-2D">
+</p>
+
+<p align="center">
   <img src="docs/assets/screenshots/pulso-neon-gameplay-ssas-on.png" width="49%" alt="Pulso Neón en partida con SSAS-2D: halo neón en el marco del tablero">
   <img src="docs/assets/screenshots/pulso-neon-gameplay-ssas-off.png" width="49%" alt="Pulso Neón en partida sin SSAS-2D: marco fino sin halo">
 </p>
