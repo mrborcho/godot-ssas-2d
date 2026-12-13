@@ -7,6 +7,8 @@
 
 > **Analytic SDF anti-aliasing and real-pixel neon profiles for Godot 4 2D games.**
 
+[English version](README.en.md)
+
 **SSAS-2D** es la técnica de este paquete: suavizado analítico SDF en 2D
 (cobertura por píxel con `fwidth()`) y contorno/halo neón calculado en
 **píxeles reales** (`size_px`), independiente de la relación de aspecto,
@@ -25,7 +27,8 @@ and a demo scene. Copy `addons/procedural_gfx/` into your project's `addons/`
 folder and use `ProceduralGfxAPI` from GDScript; no editor plugin activation
 is required. It is used in production in the game *Pulso Neón* for the board
 frame, the menu focus glow, and adaptive quality scaling. Tested on Godot 4.7
-(Compatibility renderer). The rest of this README is in Spanish.
+(Compatibility renderer). A full English version of this README is available
+in [`README.en.md`](README.en.md).
 
 Autor: **Kike Fuentes Álvarez** · Licencia: **MIT** (ver [`LICENSE`](LICENSE)) ·
 Probado en **Godot 4.7** (Compatibility/OpenGL ES 3.0) · Versión **1.0.0**
@@ -146,6 +149,7 @@ docs/                    Página GitHub Pages (index.html + assets)
 icon.png                 Icono del addon (Asset Library)
 .gitattributes           El ZIP de la Asset Library solo incluye addons/
 CITATION.cff             Metadatos para citar el software desde GitHub
+README.en.md             Versión completa en inglés de este README
 ```
 
 ## Licencia
