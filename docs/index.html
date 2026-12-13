@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSAS-2D — ProceduralGfxAPI para Godot 4</title>
+  <meta name="description" content="Analytic SDF anti-aliasing and real-pixel neon profiles for Godot 4 2D games. GDScript API + 3 shaders. MIT.">
+  <style>
+    :root{
+      --bg:#070a1c; --panel:#0e1430; --panel2:#111a3d; --ink:#eef2ff; --muted:#9fb0dd;
+      --cyan:#00cfff; --pink:#ff2fa8; --amber:#ffb000; --green:#37e06f; --line:#26336b;
+      --glow:28px; --glow-color:rgba(0,207,255,.75); --stroke:#00cfff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+    a{color:var(--cyan)}
+    .wrap{max-width:1000px;margin:0 auto;padding:0 20px 64px}
+    header{padding:56px 0 8px;text-align:center}
+    .eyebrow{letter-spacing:.18em;font-size:.8rem;color:var(--muted);text-transform:uppercase;margin:0}
+    h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:.1em 0 .15em;line-height:1.05}
+    h1 span{color:var(--cyan);text-shadow:0 0 18px var(--glow-color)}
+    .lede{color:var(--muted);max-width:720px;margin:0 auto}
+    .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 8px}
+    .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+    .badge b{color:var(--ink)}
+    .cover{display:block;width:min(630px,100%);height:auto;margin:28px auto 8px;border-radius:16px;border:1px solid var(--line)}
+    figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin:0 auto 8px;max-width:640px}
+    .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 32px}
+    .btn{border:1px solid var(--stroke);border-radius:12px;padding:12px 20px;text-decoration:none;color:var(--ink);background:var(--panel);font-weight:600}
+    .btn.primary{background:#0b2f4a;box-shadow:0 0 var(--glow) var(--glow-color)}
+    section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin:18px 0}
+    h2{margin-top:0;font-size:1.45rem}
+    code{background:#070b22;border:1px solid var(--line);border-radius:6px;padding:.1em .4em;font-size:.92em}
+    pre{background:#05081a;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto}
+    pre code{background:none;border:0;padding:0}
+    table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+    th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+    th{background:var(--panel2)}
+    .note{border-left:4px solid var(--amber);background:#171106;border-radius:8px;padding:12px 16px;color:#f5dfae}
+    .note b{color:var(--amber)}
+    .demo-box{border:3px solid var(--stroke);border-radius:22px;padding:34px 20px;text-align:center;font-weight:700;font-size:1.25rem;box-shadow:0 0 var(--glow) var(--glow-color),inset 0 0 calc(var(--glow)/2) var(--glow-color);margin:18px 0;transition:all .25s}
+    .demo-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .demo-btns button{cursor:pointer;background:#070b22;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.95rem}
+    .demo-btns button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+    ul{padding-left:1.2em}
+    footer{color:var(--muted);text-align:center;padding:28px 0 0;font-size:.92rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .card h3{margin:.2em 0 .4em}
+    .card p{margin:0;color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Godot 4 · GDScript · Shaders 2D</p>
+    <h1>SSAS<span>-2D</span></h1>
+    <p class="lede"><strong>ProceduralGfxAPI:</strong> suavizado analítico SDF en 2D
+      (cobertura por píxel con <code>fwidth()</code>) y contorno/halo neón calculado en
+      <strong>píxeles reales</strong>, independiente de la relación de aspecto, con perfiles listos para aplicar.</p>
+    <div class="badges">
+      <span class="badge">Godot <b>4.x</b></span>
+      <span class="badge">Probado en <b>4.7</b> · Compatibility</span>
+      <span class="badge">Versión <b>1.0.0</b></span>
+      <span class="badge">Licencia <b>MIT</b></span>
+    </div>
+    <!-- Enlaces al repo mrborcho/godot-ssas-2d. -->
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/mrborcho/godot-ssas-2d/releases/latest">⬇ Descargar v1.0.0</a>
+      <a class="btn" href="https://github.com/mrborcho/godot-ssas-2d">Ver el código en GitHub</a>
+    </div>
+    <figure>
+      <img class="cover" src="assets/cover-630x500.png" alt="Portada de SSAS-2D: marcos neón cian, rosa y ámbar sobre fondo oscuro">
+      <figcaption>Portada del proyecto. Al publicar, añade aquí capturas reales de la demo
+        (<code>addons/procedural_gfx/demo/demo.tscn</code>) junto a esta imagen.</figcaption>
+    </figure>
+  </header>
+
+  <section>
+    <h2>Qué incluye</h2>
+    <div class="grid">
+      <div class="card"><h3><code>ProceduralGfxAPI</code></h3><p>API estática en GDScript con perfiles generales (<code>Profile</code>) y neón (<code>NeonProfile</code>).</p></div>
+      <div class="card"><h3>Rectángulo SDF AA</h3><p><code>procedural_aa.gdshader</code>: relleno + borde redondeado con antialiasing analítico.</p></div>
+      <div class="card"><h3>Neón en píxeles reales</h3><p><code>neon_sdf_aspect.gdshader</code>: contorno y halo en <code>size_px</code>, sin deformarse con el aspecto.</p></div>
+      <div class="card"><h3>Pase SSAS 2D</h3><p><code>ssas_2d.gdshader</code>: suavizado por luminancia y realce adaptativo a pantalla completa.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prueba un perfil neón</h2>
+    <p style="color:var(--muted);margin-top:0">Equivalente visual en la web de los tres perfiles <code>NeonProfile</code> del addon (en Godot lo aplica el shader):</p>
+    <div class="demo-box" id="demoBox">LASER_CRISP — trazo 2,5 px · halo 18 px</div>
+    <div class="demo-btns" role="group" aria-label="Perfiles neón">
+      <button type="button" data-profile="laser" aria-pressed="true">LASER_CRISP</button>
+      <button type="button" data-profile="arcade" aria-pressed="false">ARCADE_GLOW</button>
+      <button type="button" data-profile="cyber" aria-pressed="false">CYBER_HAZE</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Perfiles</h2>
+    <h3>Suavizado (<code>Profile</code>)</h3>
+    <table>
+      <thead><tr><th>Profile</th><th>aa_softness</th><th>softness (SSAS)</th><th>sharpen (SSAS)</th><th>MSAA viewport</th></tr></thead>
+      <tbody>
+        <tr><td><code>CRISP</code></td><td>0,75</td><td>0,25</td><td>0,35</td><td>2X</td></tr>
+        <tr><td><code>BALANCED</code></td><td>1,0</td><td>0,55</td><td>0,25</td><td>4X</td></tr>
+        <tr><td><code>SMOOTH_ART</code></td><td>1,45</td><td>0,85</td><td>0,10</td><td>4X</td></tr>
+        <tr><td><code>PERFORMANCE</code></td><td>0,65</td><td>0,0</td><td>0,0</td><td>Desactivado</td></tr>
+      </tbody>
+    </table>
+    <h3>Neón (<code>NeonProfile</code>)</h3>
+    <table>
+      <thead><tr><th>NeonProfile</th><th>Trazo</th><th>Halo</th><th>Intensidad</th></tr></thead>
+      <tbody>
+        <tr><td><code>LASER_CRISP</code></td><td>2,5 px</td><td>18 px</td><td>1,05</td></tr>
+        <tr><td><code>ARCADE_GLOW</code></td><td>3,0 px</td><td>28 px</td><td>1,35</td></tr>
+        <tr><td><code>CYBER_HAZE</code></td><td>3,5 px</td><td>45 px</td><td>1,7</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>⚠ Rendimiento:</b> el pase SSAS cubre toda la pantalla (5 lecturas por píxel):
+      evítalo en TV/móvil débil y no lo apliques en <code>PERFORMANCE</code>. <code>CYBER_HAZE</code> rinde
+      en elementos grandes. En móvil/TV, <code>CRISP</code> + <code>LASER_CRISP</code>.</p>
+  </section>
+
+  <section>
+    <h2>Ejemplo mínimo</h2>
+    <pre><code>var mat := ProceduralGfxAPI.create_neon_material(
+    ProceduralGfxAPI.NeonProfile.LASER_CRISP, Vector2(256, 256))
+ProceduralGfxAPI.set_neon_colors(mat, Color.html("#00cfff"), Color.html("#bdf3ff"))
+mi_rect.material = mat
+
+ProceduralGfxAPI.apply_profile_to_viewport(get_viewport(), ProceduralGfxAPI.Profile.CRISP)</code></pre>
+  </section>
+
+  <section>
+    <h2>Instalación y demo</h2>
+    <ol>
+      <li>Copia <code>addons/procedural_gfx/</code> en la carpeta <code>addons/</code> de tu proyecto Godot 4
+        (o descomprime el ZIP de la release en la raíz del proyecto).</li>
+      <li>No requiere activar ningún plugin de editor: usa <code>ProceduralGfxAPI</code> desde GDScript.</li>
+      <li>Demo: abre <code>demo/demo.tscn</code> — <b>A</b> cambia el perfil AA, <b>Espacio</b> activa/desactiva el pase SSAS.</li>
+    </ol>
+    <h3>En producción</h3>
+    <p>SSAS-2D se usa en <em>Pulso Neón</em>: el neón dibuja el marco del tablero y el halo del botón enfocado,
+      y los perfiles gobiernan el MSAA según la calidad adaptativa del juego.</p>
+  </section>
+
+  <footer>
+    <p>Autor: <strong>Kike Fuentes Álvarez</strong> · Licencia <strong>MIT</strong> · SSAS-2D v1.0.0 ·
+      Probado en Godot 4.7 (Compatibility / OpenGL ES 3.0)</p>
+  </footer>
+
+</div>
+<script>
+  var profiles = {
+    laser:  {text: "LASER_CRISP — trazo 2,5 px · halo 18 px", glow: "18px", color: "#00cfff", rgba: "rgba(0,207,255,.75)"},
+    arcade: {text: "ARCADE_GLOW — trazo 3,0 px · halo 28 px", glow: "28px", color: "#ff2fa8", rgba: "rgba(255,47,168,.75)"},
+    cyber:  {text: "CYBER_HAZE — trazo 3,5 px · halo 45 px", glow: "45px", color: "#ffb000", rgba: "rgba(255,176,0,.75)"}
+  };
+  var box = document.getElementById("demoBox");
+  document.querySelectorAll(".demo-btns button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = profiles[btn.dataset.profile];
+      box.textContent = p.text;
+      box.style.setProperty("--glow", p.glow);
+      box.style.setProperty("--stroke", p.color);
+      box.style.setProperty("--glow-color", p.rgba);
+      document.querySelectorAll(".demo-btns button").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    });
+  });
+</script>
+</body>
+</html>

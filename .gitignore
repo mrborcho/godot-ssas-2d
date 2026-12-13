@@ -1,0 +1,19 @@
+# Release asset built locally (uploaded to the GitHub release, not committed)
+/ssas-2d-v1.0.0.zip
+
+# Godot
+.godot/
+.import/
+export.cfg
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

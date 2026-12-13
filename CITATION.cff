@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software as follows:"
+title: "SSAS-2D — ProceduralGfxAPI for Godot 4"
+abstract: "Analytic SDF anti-aliasing and real-pixel neon profiles for 2D games in Godot 4: GDScript API and canvas_item shaders."
+authors:
+  - family-names: "Fuentes Álvarez"
+    given-names: "Kike"
+version: 1.0.0
+date-released: "2026-12-13"
+license: MIT
