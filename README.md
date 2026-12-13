@@ -116,6 +116,13 @@ SSAS-2D activado (Q0) frente a desactivado (sin halos, sin pase SSAS y sin MSAA)
   sin pase SSAS ni MSAA.
 - **Igual en ambas:** lógica, HUD y fichas (texturas SDF horneadas al arrancar).
 
+Y en movimiento (grabación real en Godot 4.7: el halo sigue al botón enfocado
+en el menú y rodea el tablero en partida mientras avanza la onda):
+
+<p align="center">
+  <img src="docs/assets/demo-ssas-en-movimiento.gif" width="640" alt="Demo animada de Pulso Neón en movimiento: halo del menú y de la partida">
+</p>
+
 Detalle ampliado y explicación completa en la
 [página del proyecto](https://mrborcho.github.io/godot-ssas-2d/#capturas).
 
