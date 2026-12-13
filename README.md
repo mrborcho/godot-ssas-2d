@@ -14,6 +14,19 @@ con perfiles de calidad listos para aplicar desde GDScript.
 
 > 📄 **Página del proyecto:** <https://mrborcho.github.io/godot-ssas-2d/>
 
+## English summary
+
+SSAS-2D (ProceduralGfxAPI) is a small Godot 4 addon that adds analytic SDF
+anti-aliasing and neon glow profiles, computed in real pixels, for 2D games
+and interfaces. It provides a GDScript API, three `canvas_item` shaders
+(rounded SDF rectangles, aspect-independent neon outlines, and an adaptive
+fullscreen smoothing/sharpening pass), ready-made quality and neon presets,
+and a demo scene. Copy `addons/procedural_gfx/` into your project's `addons/`
+folder and use `ProceduralGfxAPI` from GDScript; no editor plugin activation
+is required. It is used in production in the game *Pulso Neón* for the board
+frame, the menu focus glow, and adaptive quality scaling. Tested on Godot 4.7
+(Compatibility renderer). The rest of this README is in Spanish.
+
 Autor: **Kike Fuentes Álvarez** · Licencia: **MIT** (ver [`LICENSE`](LICENSE)) ·
 Probado en **Godot 4.7** (Compatibility/OpenGL ES 3.0) · Versión **1.0.0**
 
@@ -123,6 +136,8 @@ SSAS-2D se usa en el juego *Pulso Neón*, del mismo autor:
 ```text
 addons/procedural_gfx/   El addon: API, shaders, demo, LICENSE y plugin.cfg
 docs/                    Página GitHub Pages (index.html + assets)
+icon.png                 Icono del addon (Asset Library)
+.gitattributes           El ZIP de la Asset Library solo incluye addons/
 CITATION.cff             Metadatos para citar el software desde GitHub
 ```
 
