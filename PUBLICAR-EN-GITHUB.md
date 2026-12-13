@@ -1,6 +1,11 @@
 # Publicar SSAS-2D en GitHub — guía paso a paso
 
-La carpeta **`SSAS-2D-github/`** es ya el repositorio completo y listo para subirse:
+> **Estado: publicado** en <https://github.com/mrborcho/godot-ssas-2d>
+> (release `v1.0.0` con ZIP y GitHub Pages activo desde `docs/`).
+> Esta guía conserva los pasos usados para publicarlo, por si hay que
+> republicarlo o sirve de referencia para otros proyectos.
+
+La carpeta **`SSAS-2D-github/`** es el repositorio completo:
 
 ```text
 SSAS-2D-github/
