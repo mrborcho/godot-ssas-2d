@@ -43,6 +43,14 @@
     .demo-btns button{cursor:pointer;background:#070b22;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.95rem}
     .demo-btns button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
     ul{padding-left:1.2em}
+    .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+    .shot{margin:0}
+    .shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#05081a}
+    .shot figcaption{text-align:left;margin:8px 2px 0}
+    .tag{display:inline-block;font-weight:700;font-size:.82rem;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+    .tag.on{color:#06202e;background:var(--cyan)}
+    .tag.off{color:var(--muted);border:1px solid var(--line);background:#070b22}
+    @media (max-width:640px){.shots{grid-template-columns:1fr}}
     footer{color:var(--muted);text-align:center;padding:28px 0 0;font-size:.92rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
     .card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -72,8 +80,8 @@
     </div>
     <figure>
       <img class="cover" src="assets/cover-630x500.png" alt="Portada de SSAS-2D: marcos neón cian, rosa y ámbar sobre fondo oscuro">
-      <figcaption>Portada del proyecto. Al publicar, añade aquí capturas reales de la demo
-        (<code>addons/procedural_gfx/demo/demo.tscn</code>) junto a esta imagen.</figcaption>
+      <figcaption>Portada del proyecto. Más abajo, capturas reales del juego <em>Pulso Neón</em>
+        con SSAS-2D activado y desactivado, tomadas a 1280×720.</figcaption>
     </figure>
   </header>
 
@@ -96,6 +104,63 @@
       <button type="button" data-profile="arcade" aria-pressed="false">ARCADE_GLOW</button>
       <button type="button" data-profile="cyber" aria-pressed="false">CYBER_HAZE</button>
     </div>
+  </section>
+
+  <section id="capturas">
+    <h2>Antes y después en un juego real: Pulso Neón</h2>
+    <p style="color:var(--muted)">Capturas a 1280×720 del juego <em>Pulso Neón</em> con la misma
+      semilla de piezas, el mismo tablero y el mismo instante (simulación congelada para la foto).
+      La única diferencia entre cada par es SSAS-2D: activado (calidad Q0) frente a desactivado
+      (sin halos, sin pase SSAS y sin MSAA). Pulsa una imagen para verla a tamaño completo.</p>
+
+    <h3>Partida</h3>
+    <div class="shots">
+      <figure class="shot">
+        <span class="tag on">Con SSAS-2D · Q0</span>
+        <a href="assets/screenshots/pulso-neon-gameplay-ssas-on.png"><img src="assets/screenshots/pulso-neon-gameplay-ssas-on.png" alt="Pulso Neón en partida con SSAS-2D: el marco del tablero brilla con un halo neón cian grueso"></a>
+        <figcaption>Marco del tablero con línea neón SDF <code>LASER_CRISP</code> y resplandor exterior e interior.</figcaption>
+      </figure>
+      <figure class="shot">
+        <span class="tag off">Sin SSAS-2D</span>
+        <a href="assets/screenshots/pulso-neon-gameplay-ssas-off.png"><img src="assets/screenshots/pulso-neon-gameplay-ssas-off.png" alt="Pulso Neón en partida sin SSAS-2D: el marco del tablero es una línea fina sin halo"></a>
+        <figcaption>Solo queda el marco fino (<em>StyleBox</em>) que el juego dibuja sin el addon.</figcaption>
+      </figure>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <span class="tag on">Detalle ampliado · con SSAS-2D</span>
+        <a href="assets/screenshots/pulso-neon-gameplay-detalle-ssas-on.png"><img src="assets/screenshots/pulso-neon-gameplay-detalle-ssas-on.png" alt="Detalle de la esquina del tablero con SSAS-2D: halo neón alrededor del marco y bordes de las fichas"></a>
+        <figcaption>Esquina inferior del tablero: el halo atraviesa el borde y tiñe el interior.</figcaption>
+      </figure>
+      <figure class="shot">
+        <span class="tag off">Detalle ampliado · sin SSAS-2D</span>
+        <a href="assets/screenshots/pulso-neon-gameplay-detalle-ssas-off.png"><img src="assets/screenshots/pulso-neon-gameplay-detalle-ssas-off.png" alt="Detalle de la esquina del tablero sin SSAS-2D: marco fino y sin resplandor"></a>
+        <figcaption>La misma esquina sin el sistema: marco fino y bordes de ficha sin el pase ni MSAA.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Menú: halo del botón enfocado</h3>
+    <div class="shots">
+      <figure class="shot">
+        <span class="tag on">Con SSAS-2D</span>
+        <a href="assets/screenshots/pulso-neon-menu-ssas-on.png"><img src="assets/screenshots/pulso-neon-menu-detalle-ssas-on.png" alt="Detalle del menú con SSAS-2D: halo neón cian alrededor del botón Arcade Rush enfocado"></a>
+        <figcaption>Línea neón pegada al borde del botón enfocado y resplandor que se extiende fuera de él. (<a href="assets/screenshots/pulso-neon-menu-ssas-on.png">Captura completa</a>)</figcaption>
+      </figure>
+      <figure class="shot">
+        <span class="tag off">Sin SSAS-2D</span>
+        <a href="assets/screenshots/pulso-neon-menu-ssas-off.png"><img src="assets/screenshots/pulso-neon-menu-detalle-ssas-off.png" alt="Detalle del menú sin SSAS-2D: el botón enfocado conserva solo su sombra propia, sin halo"></a>
+        <figcaption>Sin el halo del addon solo se ve la sombra propia del estilo de foco del juego. (<a href="assets/screenshots/pulso-neon-menu-ssas-off.png">Captura completa</a>)</figcaption>
+      </figure>
+    </div>
+
+    <h3>Qué cambia exactamente</h3>
+    <ul>
+      <li><strong>Marco del tablero (en partida):</strong> con el sistema, un shader neón SDF dibuja una línea <code>LASER_CRISP</code> (trazo 2,5 px, halo 18 px en píxeles reales) coincidente con el marco, con resplandor a ambos lados. Sin el sistema desaparece y queda el marco fino del juego.</li>
+      <li><strong>Pase SSAS a pantalla completa:</strong> solo en partida y en calidad Q0/Q1 (perfil <code>CRISP</code>: suavizado por luminancia con <code>softness</code> 0,25 y realce <code>sharpen</code> 0,35). Es un efecto global y sutil — en el detalle ampliado se nota en los bordes de fichas y textos — a cambio de 5 lecturas por píxel.</li>
+      <li><strong>Botón enfocado (en menús):</strong> el mismo shader neón sigue al botón con el foco y dibuja su contorno y halo. La sombra que se ve en ambas capturas pertenece al estilo de foco del juego, no al addon.</li>
+      <li><strong>MSAA del viewport:</strong> con el sistema, el perfil <code>CRISP</code> aplica MSAA 2D 2X en Q0/Q1 (y lo desactiva en Q2/Q3 vía <code>PERFORMANCE</code>); sin el sistema no se aplica MSAA.</li>
+      <li><strong>Igual en ambas:</strong> lógica, HUD, piezas y fichas (texturas generadas con la misma matemática SDF al arrancar) no cambian. Lo único que se desactiva en la captura «sin» es la capa visual de SSAS-2D: halos, pase y MSAA.</li>
+    </ul>
   </section>
 
   <section>

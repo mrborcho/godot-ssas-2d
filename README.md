@@ -82,6 +82,27 @@ Abre `addons/procedural_gfx/demo/demo.tscn` y ejecútala:
 - **A** — cambia el perfil del ejemplo de suavizado analítico.
 - **Espacio** — activa/desactiva el pase SSAS a pantalla completa.
 
+## Capturas: con y sin SSAS-2D en Pulso Neón
+
+Capturas a 1280×720 del juego **Pulso Neón** con la misma semilla, el mismo
+tablero y el mismo instante (simulación congelada). La única diferencia es
+SSAS-2D activado (Q0) frente a desactivado (sin halos, sin pase SSAS y sin MSAA):
+
+<p align="center">
+  <img src="docs/assets/screenshots/pulso-neon-gameplay-ssas-on.png" width="49%" alt="Pulso Neón en partida con SSAS-2D: halo neón en el marco del tablero">
+  <img src="docs/assets/screenshots/pulso-neon-gameplay-ssas-off.png" width="49%" alt="Pulso Neón en partida sin SSAS-2D: marco fino sin halo">
+</p>
+
+- **Con el sistema:** línea y halo neón SDF (`LASER_CRISP`) sobre el marco del
+  tablero, pase SSAS a pantalla completa en partida (Q0/Q1) y MSAA 2X
+  (`CRISP`). En los menús, el mismo neón dibuja el halo del botón enfocado.
+- **Sin el sistema:** solo el marco fino y la sombra de foco propios del juego;
+  sin pase SSAS ni MSAA.
+- **Igual en ambas:** lógica, HUD y fichas (texturas SDF horneadas al arrancar).
+
+Detalle ampliado y explicación completa en la
+[página del proyecto](https://mrborcho.github.io/godot-ssas-2d/#capturas).
+
 ## En Pulso Neón
 
 SSAS-2D se usa en el juego *Pulso Neón*, del mismo autor:
